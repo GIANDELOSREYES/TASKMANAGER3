@@ -1,0 +1,43 @@
+
+<div style="background-color: #eeee; padding-top: 5rem; height: 100rem;">
+<table class="table table-striped" *ngIf="tasks.length > 0; else noTasks">
+    <thead>
+        <th>Task Name</th>
+    </thead>
+    <tbody>
+        <tr *ngFor="let t of filteredTask">
+            <td><input type="checkbox" id="checked" [(ngModel)]="completedTasks[t.description]" (change)="completeTask(t.description, completedTasks[t.description])">
+                
+                <ng-container *ngIf="editTaskId === t.id; else originalLabel">
+                    <input type="text" [(ngModel)]="editedDescription" (blur)="saveEdit(t)" (keydown.enter)="saveEdit(t)" style="width: 60%;">
+                </ng-container>
+
+                <ng-template #originalLabel>
+                    <label (click)="startEdit(t)" id="myLabel">{{t.description}}</label>
+                </ng-template>
+            
+            </td>
+            <td><button class="delete" (click)="deleteTask(t)">Delete Task</button></td>
+        </tr>
+        <tr>
+            <td style="font-weight: 600;">Total Tasks: {{totalTask}}</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td style="font-weight: 600;">Completed Tasks: {{totalComplete}}</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td style="font-weight: 600;">Remaining Tasks: {{remainingTask}}</td>
+            <td></td>
+        </tr>
+    </tbody>
+
+</table>
+</div>
+<ng-template #noTasks>
+    <div style="background-color: #eeee; height: 25rem; display: flex;flex-direction: row;align-items: center; justify-self: center;">
+        <img src="assets/taskboard.png" class="taskBoardpic">
+        <h4 style="text-align: center; padding-bottom: 10rem;">Your Task Board is empty! Way to go...</h4>
+    </div>
+</ng-template>

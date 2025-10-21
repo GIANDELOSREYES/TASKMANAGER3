@@ -1,0 +1,51 @@
+@font-face {
+    font-family: 'Inter';
+    src: url(Inter-VariableFont_opsz\,wght.ttf);
+}
+
+#checked:checked + #myLabel{
+  text-decoration: line-through;
+}
+
+label{
+  margin-left: 5px;
+}
+
+.table{
+  width: 60%;
+  justify-self: center;
+  
+  
+}
+
+th{
+  font-family: 'Inter', sans-serif;
+  color: black
+}
+
+.delete{
+  background-color: transparent;
+  color: black;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  padding: 5px 20px;
+  outline: none;
+  border-radius: 20px;
+  border: 2px solid black;
+  justify-self: center;
+  display: flex;
+}
+
+.delete:hover{
+  background-color: black;
+  color: #eeee;
+  transform: scale(1.1);
+  transition: 0.5s ease-in;
+}
+
+.taskBoardpic{
+  width: 10rem;
+  height: 10rem;
+  margin-bottom: 10rem;
+}
+
